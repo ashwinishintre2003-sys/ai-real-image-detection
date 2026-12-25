@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Image Detection</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #e8f0fe;
+            padding: 50px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        img {
+            max-width: 250px;
+            margin: 15px;
+            border-radius: 10px;
+        }
+        .result {
+            background: #dcfce7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Image Detection</h1>
+        <p>Detect AI-generated or Real Images</p>
+
+        <form action="/upload" method="POST"
+              enctype="multipart/form-data">
+
+            <input type="file" name="image"
+                   accept="image/*" required
+                   onchange="previewImage(event)">
+
+            <br>
+            <img id="preview" style="display:none;">
+            <br>
+
+            <button type="submit">Detect Image</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>Result: {{ result }}</h2>
+            <p>Confidence: {{ confidence }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const img = document.getElementById("preview");
+            img.src = URL.createObjectURL(event.target.files[0]);
+            img.style.display = "block";
+        }
+    </script>
+</body>
+</html>
